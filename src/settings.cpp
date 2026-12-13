@@ -13,7 +13,7 @@ namespace {
 // SDL_GetPrefPath returns the path with a trailing separator, so no join helper is
 // needed here (and adding one produced double slashes in past code).
 std::string prefDir() {
-    char* p = SDL_GetPrefPath("designElectronics", "designElectronics");
+    char* p = SDL_GetPrefPath("jasonElectronics", "jasonElectronics");
     std::string s = p ? p : "";
     if (p) SDL_free(p);
     return s;

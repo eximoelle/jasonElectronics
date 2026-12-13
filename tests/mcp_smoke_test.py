@@ -3,15 +3,15 @@
 routes a PCB and exports Gerbers through the same JSON-RPC calls an AI client
 makes.
 
-    python3 tests/mcp_smoke_test.py path/to/designElectronics [output-dir]
+    python3 tests/mcp_smoke_test.py path/to/jasonElectronics [output-dir]
 """
 import json, subprocess, sys, tempfile
 exe = sys.argv[1]
 out = sys.argv[2] if len(sys.argv) > 2 else tempfile.mkdtemp(prefix="de-mcp-")
 import os
-env = dict(os.environ, DE_HISTORY_DIR=os.path.join(out, "history"),
-           DE_PARTS_DIR=os.path.join(out, "parts"),
-           DE_LIVE_DIR=os.path.join(out, "instances"))  # keep test versions and models out of the user's library,
+env = dict(os.environ, JE_HISTORY_DIR=os.path.join(out, "history"),
+           JE_PARTS_DIR=os.path.join(out, "parts"),
+           JE_LIVE_DIR=os.path.join(out, "instances"))  # keep test versions and models out of the user's library,
                                                         # and never attach to the app the user has open
 p = subprocess.Popen([exe, "--mcp"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, env=env)
 n = 0

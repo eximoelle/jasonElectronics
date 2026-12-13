@@ -16,3 +16,6 @@ docs/app/designElectronics.js
 docs/app/designElectronics.wasm
 docs/app/designElectronics.data
 build-web/
+
+__pycache__/
+*.pyc

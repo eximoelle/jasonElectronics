@@ -1,28 +1,20 @@
-# Contributing
+# Contributing to jasonElectronics
 
-Thanks for helping improve designElectronics.
+Base changes on main. Describe what changed and include the results of
+`sh tests/macos.sh`. Keep test data independent of personal projects and profiles.
+The [build guide](docs/BUILDING.md) includes the optional compatibility test.
 
-## Contributor License Agreement
+## Bringing in upstream changes
 
-Before a pull request can be merged, you need to sign the
-[Contributor License Agreement](CLA.md). On your first pull request a bot
-will ask you to sign by commenting:
+The initial fork includes the 74HC245 work in commit `203d129`.
+To inspect later changes from a fresh clone, run
 
-    I have read the CLA Document and I hereby sign the CLA
+```sh
+git remote add upstream https://github.com/rORrEtboLt/designElectronics.git
+git fetch upstream --no-tags
+git log --oneline main..upstream/main
+```
 
-Signing once covers all future contributions. You keep the copyright to your work; the CLA lets the
-project be maintained and relicensed in the future.
-
-## What to contribute
-
-Parts are the easiest way to contribute: add a generator in `src/partlib.cpp`
-(three small vector drawings + pin positions) and register it in
-`generators()` and `partLibrary()`.
-
-## Before you send a pull request
-
-- Run `--selftest` and make sure it passes.
-- Keep changes focused; one feature or fix per pull request.
-- If you add third-party code or assets, say where they come from and what
-  license they use. Only permissive licenses (MIT, BSD, zlib, Apache-2.0,
-  CC0, OFL for fonts) can be accepted.
+Review each candidate's license, changes and dependencies. Cherry-pick selected
+commits on a topic branch and retest file exchange, profile separation and MCP.
+Keep upstream attribution intact. This project publishes source only.

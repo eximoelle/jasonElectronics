@@ -134,7 +134,7 @@ void App::drawEmbedBar() {
     Rect logo(x, y, h, h);
     drawLogo(g, logo.inset(2 * s));
     if (ui.button("emb-logo", logo, "", BTN_FLAT)) SDL_OpenURL(kWebBase);
-    ui.tooltip(logo, "Made with designElectronics");
+    ui.tooltip(logo, "Made with jasonElectronics");
     x += h + 8 * s;
     // right side, right to left: open in editor, simulate, fit
     float rx = r.r() - 8 * s;
@@ -214,7 +214,7 @@ void App::openEmbedSheet() {
         std::string editorLink = std::string(kWebBase) + "app/#" + frag;
         std::string code = "<iframe src=\"" + embedUrl + "\" width=\"" + embedW + "\" height=\"" + embedH +
                            "\" style=\"border:1px solid #ddd;border-radius:8px\" loading=\"lazy\" allowfullscreen "
-                           "title=\"" + doc.title + " — designElectronics\"></iframe>";
+                           "title=\"" + doc.title + " — jasonElectronics\"></iframe>";
 
         float h = ui.wrappedText(Rect(body.x, y, body.w, 0),
                                  "Paste this into any blog or web page (WordPress, Ghost, Notion, Medium-style editors with HTML embeds…). "

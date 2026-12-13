@@ -1,4 +1,4 @@
-// designElectronics — the logo: a glowing blue 5 mm LED on a dark tile.
+// jasonElectronics circuit mark.
 #pragma once
 #include <SDL3/SDL.h>
 

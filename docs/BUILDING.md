@@ -1,123 +1,49 @@
-# Building designElectronics
+# Building jasonElectronics 0.1.0
 
-The same source builds for macOS, Windows, Linux, iOS and Android through
-SDL3. Desktop builds can use system packages. Mobile builds compile SDL3 and
-SDL3_ttf from source next to the app.
-
-## Desktop
-
-### macOS
-```sh
-brew install cmake sdl3 sdl3_ttf
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
-open build/designElectronics.app
-```
-The bundle registers `.dez` and `.dezpart`, so double-clicking a project in
-Finder opens it.
-
-### Linux
-Use your distribution's SDL3 packages if it has them; otherwise vendor SDL
-(below). Then:
-```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
-sudo cmake --install build      # installs the .desktop file + MIME type for .dez
-```
-
-### Windows (MSVC)
-Install SDL3 and SDL3_ttf with vcpkg (`vcpkg install sdl3 sdl3-ttf`), or vendor them:
-```bat
-cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=%VCPKG_ROOT%\scripts\buildsystems\vcpkg.cmake
-cmake --build build --config Release
-```
-
-### Vendoring SDL (any platform)
-```sh
-git clone --depth 1 -b release-3.4.x https://github.com/libsdl-org/SDL.git external/SDL
-git clone --depth 1 --recursive -b release-3.2.x https://github.com/libsdl-org/SDL_ttf.git external/SDL_ttf
-cmake -S . -B build -DDE_VENDOR_SDL=ON && cmake --build build -j
-```
-
-## iOS / iPadOS
+Use an Apple Silicon Mac with Xcode Command Line Tools, Git, Python 3 and
+Homebrew under `/opt/homebrew`. From a native arm64 terminal run
 
 ```sh
-# vendor SDL first (see above)
-cmake -S . -B build-ios -G Xcode -DCMAKE_SYSTEM_NAME=iOS \
-      -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0 -DDE_VENDOR_SDL=ON
-open build-ios/designElectronics.xcodeproj
+brew install cmake ninja sdl3 freetype harfbuzz pkgconf
+git clone https://github.com/eximoelle/jasonElectronics.git
+cd jasonElectronics
+sh build-macos.sh
+sh tests/macos.sh
 ```
-Pick your signing team in Xcode and run on a device or simulator.
 
-* `platform/apple/Info.plist.in` turns on **File Sharing** and *open in place*,
-  so saved `.dez` files show up in the Files app under *designElectronics*. From
-  there you can share them through AirDrop, Messages, Mail and so on.
-* Opening a `.dez` attachment from another app launches designElectronics. SDL
-  delivers the file as a drop event and the app loads it.
+The first build downloads SDL_ttf at commit
+`6850f071849216643cb5f65194bd017fb71e8535` into `external/SDL_ttf`.
+The original development build used SDL3 3.4.20. The script compiles SDL_ttf
+locally, builds Release for arm64, bundles Homebrew libraries, applies an
+ad hoc signature and verifies it. Rebuilding replaces the generated application
+in `build-macos/dist`. Copy the whole bundle elsewhere to keep a build.
 
-## Android
+## Verify the package
 
-SDL ships a ready-made Gradle project. Wrap the app like this:
+Tests write temporary files and use local sockets. Run them in a normal
+macOS terminal with a writable user profile. The GitHub test uses a mock API.
+To check two-way exchange with an installed copy of designElectronics 0.3.0 run
 
 ```sh
-# vendor SDL first (see above)
-cp -r external/SDL/android-project android
-cd android
-ln -s ../.. app/jni/designElectronics          # this repo
-ln -s ../../external/SDL app/jni/SDL
-ln -s ../../external/SDL_ttf app/jni/SDL_ttf
-mkdir -p app/src/main/assets/fonts && cp ../assets/fonts/* app/src/main/assets/fonts/
+python3 tests/compatibility_test.py \
+  build-macos/dist/jasonElectronics.app/Contents/MacOS/jasonElectronics \
+  /Applications/designElectronics.app/Contents/MacOS/designElectronics
 ```
 
-1. In `app/jni/CMakeLists.txt`, add the SDL, SDL_ttf and designElectronics
-   subdirectories. Our CMake builds a `main` shared library when `ANDROID` is
-   set, which is what `SDLActivity` loads.
-2. In `app/build.gradle`, set `applicationId "org.designelectronics.app"`.
-3. Merge `platform/android/AndroidManifest-snippet.xml` into
-   `app/src/main/AndroidManifest.xml` so `.dez` files open in the app.
-4. `./gradlew installDebug`
+For manual testing, open distinct disposable documents in both editors.
+Connect with `--mcp --attach`, check the title via `get_design` and add a resistor.
+Only the jasonElectronics window should change. Close it and check that
+`--attach` fails while only the original is running.
 
-On Android the system file picker handles **Save / Share** and **Open**
-(SDL3 dialogs return `content://` URIs, which the app reads and writes
-directly). Saving to Google Drive, sending through a messenger and so on work
-from there.
+For isolated tests override `JE_HISTORY_DIR`, `JE_PARTS_DIR` and `JE_LIVE_DIR`.
+These overrides do not redirect settings or autosave.
 
-## Command-line options
+## Refresh the app icon
 
-```
-designElectronics [project.dez]
-designElectronics --selftest                 # headless tests, non-zero exit on failure
-designElectronics --export-examples DIR      # write built-in examples as .dez
-designElectronics --screenshot out.png [--example N] [--view bb|sch|pcb] [--sim]
-                  [--autoroute] [--size WxH] [--drawer parts|inspector] [--select N]
-                  [--events "frame:d|m|u:x:y,…"]   # scripted pointer events for UI tests
-```
-
-## App icon
-
-The logo is drawn in code (`src/logo.cpp`). After changing it, regenerate the
-icon files:
+After editing `src/logo.cpp`, build once and run
 
 ```sh
-DE=./build/designElectronics.app/Contents/MacOS/designElectronics   # or ./build/designElectronics
-$DE --export-logo /tmp/de-icon          # logo.svg + icon_16 … icon_1024.png
-cp /tmp/de-icon/logo.svg /tmp/de-icon/icon_256.png /tmp/de-icon/icon_512.png /tmp/de-icon/icon_1024.png assets/icon/
-# macOS .icns
-mkdir -p AppIcon.iconset
-for s in 16 32 128 256 512; do
-  cp /tmp/de-icon/icon_$s.png AppIcon.iconset/icon_${s}x${s}.png
-  cp /tmp/de-icon/icon_$((s*2)).png AppIcon.iconset/icon_${s}x${s}@2x.png
-done
-iconutil -c icns AppIcon.iconset -o platform/apple/AppIcon.icns && rm -r AppIcon.iconset
+build-macos/jasonElectronics.app/Contents/MacOS/jasonElectronics --export-logo assets/icon
+python3 tools/icon_macos.py
+sh build-macos.sh
 ```
-
-## Carrera build for Apple Silicon
-
-Use CMake, Ninja, SDL3, FreeType and HarfBuzz from Homebrew. From the repository root:
-
-```sh
-git clone --depth 1 -b release-3.2.x https://github.com/libsdl-org/SDL_ttf.git external/SDL_ttf
-sh build-carrera.sh
-python3 tests/hc245_test.py build-carrera/designElectronics.app/Contents/MacOS/designElectronics
-python3 tools/package_carrera.py
-```
-
-The packaging script creates a locally signed `build-carrera/designElectronics Carrera.app` with its own bundle identifier and bundled Homebrew libraries. It requires a fresh destination. The app still shares the upstream preferences and autosave directory. Use one GUI at a time and pass `--mcp --standalone` for isolated tests.

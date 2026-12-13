@@ -26,7 +26,7 @@ namespace {
 std::string g_root;
 
 std::string prefDir() {
-    char* pref = SDL_GetPrefPath("designElectronics", "designElectronics");
+    char* pref = SDL_GetPrefPath("jasonElectronics", "jasonElectronics");
     std::string p = pref ? pref : "";
     SDL_free(pref);
     return p;
@@ -55,7 +55,7 @@ void setRoot(const std::string& dir) { g_root = dir; }
 
 std::string root() {
     if (g_root.empty()) {
-        const char* env = SDL_getenv("DE_HISTORY_DIR");  // tests and portable installs
+        const char* env = SDL_getenv("JE_HISTORY_DIR");  // tests and portable installs
         g_root = env && *env ? env : joinPath(prefDir(), "history");
     }
     return g_root;
@@ -225,7 +225,7 @@ std::string g_apiBase;
 
 [[maybe_unused]] std::string apiBase() {
     if (g_apiBase.empty()) {
-        const char* env = SDL_getenv("DE_GITHUB_API");
+        const char* env = SDL_getenv("JE_GITHUB_API");
         g_apiBase = env && *env ? env : "https://api.github.com";
     }
     return g_apiBase;
@@ -277,7 +277,7 @@ Response request(const std::string& method, const std::string& pathAndQuery, con
     struct curl_slist* h = nullptr;
     h = curl_slist_append(h, ("Accept: " + accept).c_str());
     h = curl_slist_append(h, "X-GitHub-Api-Version: 2022-11-28");
-    h = curl_slist_append(h, "User-Agent: designElectronics");
+    h = curl_slist_append(h, "User-Agent: jasonElectronics");
     if (!token.empty()) h = curl_slist_append(h, ("Authorization: Bearer " + token).c_str());
     if (!body.empty()) h = curl_slist_append(h, "Content-Type: application/json");
     curl_easy_setopt(c, CURLOPT_URL, url.c_str());
@@ -381,7 +381,7 @@ bool ensureRepo(const GitHubSettings& s, const std::string& repo, std::string& e
     body.set("name", name);
     body.set("private", true);
     body.set("auto_init", true);
-    body.set("description", "Electronics designs made with designElectronics");
+    body.set("description", "Electronics designs made with jasonElectronics");
     Response c = request("POST", "/user/repos", s.token, body.dump(-1));
     if (c.status != 201) { err = explain(c, "create the private repository " + repo); return false; }
     return true;

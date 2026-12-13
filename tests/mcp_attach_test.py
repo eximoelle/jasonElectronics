@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Checks that `designElectronics --mcp` attaches to the app the user has open:
+"""Checks that `jasonElectronics --mcp` attaches to the app the user has open:
 a record written by the app (see src/live.h) must make the server forward tool
 calls to that app instead of using its own empty design.
 
-    python3 tests/mcp_attach_test.py path/to/designElectronics
+    python3 tests/mcp_attach_test.py path/to/jasonElectronics
 
 Uses a fake app listening on 127.0.0.1, so no real window is needed. The record
-folder is pointed at a temp dir with DE_LIVE_DIR, which is also what keeps this
+folder is pointed at a temp dir with JE_LIVE_DIR, which is also what keeps this
 test out of the user's own MCP sessions.
 """
 import json, os, socket, subprocess, sys, tempfile, threading
@@ -39,7 +39,7 @@ def fake_app():
                 seen.append(req)
                 if req.get("method") == "hello":
                     ok = req.get("protocol") == 1 and req.get("token") == "tok-attach"
-                    resp = {"ok": ok, "protocol": 1, "app": "designElectronics", "version": "test", "pid": PID}
+                    resp = {"ok": ok, "protocol": 1, "app": "jasonElectronics", "version": "test", "pid": PID}
                 else:
                     ok = req.get("token") == "tok-attach"
                     resp = {"isError": not ok, "text": json.dumps({"fromApp": req["name"], "title": "Live Design"})}
@@ -66,7 +66,7 @@ def record(pid, port, token, focus):
 
 
 def run(args, env_extra=None):
-    env = dict(os.environ, DE_LIVE_DIR=instances)
+    env = dict(os.environ, JE_LIVE_DIR=instances)
     env.update(env_extra or {})
     p = subprocess.Popen([exe, "--mcp"] + args, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                          stderr=subprocess.PIPE, text=True, env=env)
@@ -116,7 +116,7 @@ stale_ok = body3.get("standalone") is True
 
 # 4. --attach refuses to run without an app
 p = subprocess.Popen([exe, "--mcp", "--attach"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                     stderr=subprocess.PIPE, text=True, env=dict(os.environ, DE_LIVE_DIR=instances))
+                     stderr=subprocess.PIPE, text=True, env=dict(os.environ, JE_LIVE_DIR=instances))
 out, err = p.communicate(timeout=10)
 refused = p.returncode != 0
 
@@ -127,7 +127,7 @@ def lock_test():
     for f in os.listdir(instances):  # start with no window at all
         os.remove(os.path.join(instances, f))
     p = subprocess.Popen([exe, "--mcp"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                         stderr=subprocess.PIPE, text=True, env=dict(os.environ, DE_LIVE_DIR=instances))
+                         stderr=subprocess.PIPE, text=True, env=dict(os.environ, JE_LIVE_DIR=instances))
 
     def rpc(i, method, params):
         p.stdin.write(json.dumps({"jsonrpc": "2.0", "id": i, "method": method, "params": params}) + "\n")

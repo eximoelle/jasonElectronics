@@ -1,8 +1,8 @@
 // designElectronics — the AI tab's engine: run a command-line AI agent the user
 // already has (Claude Code, Codex CLI, Gemini CLI or a custom command) with the
-// designElectronics MCP tools, connected live to the open design.
+// jasonElectronics MCP tools, connected live to the open design.
 //
-//   app  ──listens on 127.0.0.1:port──▶  `designElectronics --mcp --connect port --token t`
+//   app  ──listens on 127.0.0.1:port──▶  `jasonElectronics --mcp --connect port --token t`
 //    ▲                                         ▲  stdio MCP
 //    └─ applies tool calls to the live doc     └── started by the agent (claude -p …)
 //
@@ -10,7 +10,7 @@
 // app publishes port and token under <pref>/agent/instances and those clients
 // attach to it, so they edit the design on screen instead of an empty one.
 //
-// The agent runs in an empty folder and is only allowed designElectronics' tools.
+// The agent runs in an empty folder and is only allowed jasonElectronics' tools.
 #include <fstream>
 #include <algorithm>
 #include <atomic>
@@ -30,7 +30,7 @@
 namespace {
 
 std::string prefDirAgent() {
-    char* p = SDL_GetPrefPath("designElectronics", "designElectronics");
+    char* p = SDL_GetPrefPath("jasonElectronics", "jasonElectronics");
     std::string s = p ? p : "";
     SDL_free(p);
     return s + "agent";
@@ -41,12 +41,12 @@ std::string selfExe() {
     const char* base = SDL_GetBasePath();
     std::string b = base ? base : "";
 #ifdef _WIN32
-    return b + "designElectronics.exe";
+    return b + "jasonElectronics.exe";
 #elif defined(SDL_PLATFORM_MACOS)
-    if (b.find(".app/Contents/Resources") != std::string::npos) return b.substr(0, b.find("Resources")) + "MacOS/designElectronics";
-    return b + "designElectronics";
+    if (b.find(".app/Contents/Resources") != std::string::npos) return b.substr(0, b.find("Resources")) + "MacOS/jasonElectronics";
+    return b + "jasonElectronics";
 #else
-    return b + "designElectronics";
+    return b + "jasonElectronics";
 #endif
 }
 
@@ -54,7 +54,7 @@ std::string jsonStr(const std::string& s) { return Json(s).dump(-1); }
 
 // What an agent did, in words ("Adding a led", "Wiring R1.pin1 → LED1.anode")
 std::string describeTool(std::string name, const Json& in) {
-    const std::string pre = "mcp__designElectronics__";
+    const std::string pre = "mcp__jasonelectronics__";
     if (name.rfind(pre, 0) == 0) name = name.substr(pre.size());
     auto S = [&](const char* k) { return in[k].isString() ? in[k].str() : in[k].isNull() ? std::string() : in[k].dump(-1); };
     if (name == "add_part") return "Adding " + S("type");
@@ -90,8 +90,8 @@ std::string describeTool(std::string name, const Json& in) {
 }
 
 const char* kSystemPrompt =
-    "You are the AI assistant inside designElectronics, an electronics design app (breadboard, schematic, PCB, simulator). "
-    "The user sees the design update live while you work. Use the designElectronics MCP tools to read and change the design "
+    "You are the AI assistant inside jasonElectronics, an electronics design app (breadboard, schematic, PCB, simulator). "
+    "The user sees the design update live while you work. Use the jasonElectronics MCP tools to read and change the design "
     "that is currently open: start with get_design. Build circuits that work: pick parts with list_parts/get_part_info, "
     "add_part, place parts on a breadboard with place_on_breadboard (check the reported holes for shorts) and/or connect pins, "
     "add current-limiting resistors for LEDs. Work spec-first: turn what the user asked for into living specs with add_spec "
@@ -215,7 +215,7 @@ void App::ensureAgentBridge() {
     AgentState& st = *agent;
     if (st.stopBridge) return;  // shutting down: never listen again
     if (st.port) {  // already listening: make sure clients can still find it
-        if (st.record.empty() && !scratchSession && !SDL_getenv("DE_NO_LIVE"))
+        if (st.record.empty() && !scratchSession && !SDL_getenv("JE_NO_LIVE"))
             st.record = live::publish(st.port, st.token, kAppVersion, selfExe());
         return;
     }
@@ -231,7 +231,7 @@ void App::ensureAgentBridge() {
         int maxPx = 1400;
         if (v < 0) { v = view; maxPx = 720; }  // automatic picture after a change: the user's view, small
         doc.syncWireEnds();
-        char* pref = SDL_GetPrefPath("designElectronics", "agent");
+        char* pref = SDL_GetPrefPath("jasonElectronics", "agent");
         std::string path = std::string(pref ? pref : "") + "look.png";
         SDL_free(pref);
         if (!renderViewPng(v, path, &err, maxPx, true)) return false;
@@ -256,7 +256,7 @@ void App::ensureAgentBridge() {
     // Clients started by hand (no --connect) look for this record; the listener is
     // up, so a client that finds it can talk to us right away. Screenshots and
     // recordings are throwaway windows and must not claim to be the live design.
-    if (!scratchSession && !SDL_getenv("DE_NO_LIVE")) st.record = live::publish(st.port, st.token, kAppVersion, selfExe());
+    if (!scratchSession && !SDL_getenv("JE_NO_LIVE")) st.record = live::publish(st.port, st.token, kAppVersion, selfExe());
     auto stp = agent;
     App* app = this;
     std::thread([stp, app]() {
@@ -278,7 +278,7 @@ void App::ensureAgentBridge() {
                         // names this app before sending any tools to it.
                         resp.set("ok", true);
                         resp.set("protocol", kBridgeProtocol);
-                        resp.set("app", "designElectronics");
+                        resp.set("app", "jasonElectronics");
                         resp.set("version", kAppVersion);
                         resp.set("pid", live::pid());
                     } else {
@@ -365,23 +365,23 @@ void App::startAgent(const std::string& prompt) {
     std::string portS = std::to_string(st.port);
     std::string cfg = dir + "/mcp.json";
     std::string server = "{\"command\":" + jsonStr(self) + ",\"args\":[\"--mcp\",\"--connect\"," + jsonStr(portS) + ",\"--token\"," + jsonStr(st.token) + "]}";
-    writeTextFile(cfg, "{\"mcpServers\":{\"designElectronics\":" + server + "}}");
+    writeTextFile(cfg, "{\"mcpServers\":{\"jasonelectronics\":" + server + "}}");
     std::vector<std::string> args;
     if (kind == "claude") {
         args = {exe, "-p", prompt, "--output-format", "stream-json", "--verbose", "--mcp-config", cfg, "--strict-mcp-config",
-                "--allowedTools", "mcp__designElectronics",
+                "--allowedTools", "mcp__jasonelectronics",
                 "--disallowedTools", "Bash", "Edit", "Write", "MultiEdit", "NotebookEdit", "Read", "Glob", "Grep", "WebFetch", "WebSearch", "Task",
                 "--append-system-prompt", kSystemPrompt};
         if (!st.sessionId.empty()) { args.push_back("--resume"); args.push_back(st.sessionId); }
     } else if (kind == "codex") {
         args = {exe, "exec", "--skip-git-repo-check", "--json",
-                "-c", "mcp_servers.designElectronics.command=" + jsonStr(self),
-                "-c", "mcp_servers.designElectronics.args=[\"--mcp\",\"--connect\"," + jsonStr(portS) + ",\"--token\"," + jsonStr(st.token) + "]",
+                "-c", "mcp_servers.jasonelectronics.command=" + jsonStr(self),
+                "-c", "mcp_servers.jasonelectronics.args=[\"--mcp\",\"--connect\"," + jsonStr(portS) + ",\"--token\"," + jsonStr(st.token) + "]",
                 std::string(kSystemPrompt) + "\n\nUser request: " + prompt};
     } else if (kind == "gemini") {
         SDL_CreateDirectory((dir + "/.gemini").c_str());
         writeTextFile(dir + "/.gemini/settings.json",
-                      "{\"mcpServers\":{\"designElectronics\":" + server + "},"
+                      "{\"mcpServers\":{\"jasonelectronics\":" + server + "},"
                       "\"excludeTools\":[\"run_shell_command\",\"write_file\",\"replace\",\"read_file\",\"web_fetch\",\"google_web_search\"]}");
         args = {exe, "--yolo", "-p", std::string(kSystemPrompt) + "\n\nUser request: " + prompt};
     } else {  // custom command template
@@ -550,5 +550,5 @@ std::vector<App::ChatMsg> App::agentMessages(bool& running, bool& detected, std:
 }
 
 std::string App::standaloneMcpConfig() const {
-    return "{\n  \"mcpServers\": {\n    \"designElectronics\": { \"command\": " + jsonStr(selfExe()) + ", \"args\": [\"--mcp\"] }\n  }\n}";
+    return "{\n  \"mcpServers\": {\n    \"jasonelectronics\": { \"command\": " + jsonStr(selfExe()) + ", \"args\": [\"--mcp\"] }\n  }\n}";
 }

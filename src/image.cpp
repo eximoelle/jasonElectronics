@@ -266,7 +266,7 @@ bool imageImport(const std::string& bytes, const std::string& hintName, ImageBlo
         return fail("Compressed SVG (.svgz) is not supported - unzip it first.");
     const char* mime = imageMimeFromBytes(bytes, hintName);
     if (!mime || !*mime)
-        return fail("This file is not a picture designElectronics can read (PNG, JPEG, GIF, BMP, WebP, PSD or SVG).");
+        return fail("This file is not a picture jasonElectronics can read (PNG, JPEG, GIF, BMP, WebP, PSD or SVG).");
     const bool vector = std::strcmp(mime, "image/svg+xml") == 0;
 
     if (vector) {

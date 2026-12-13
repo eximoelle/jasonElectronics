@@ -2,7 +2,7 @@
 """Checks that share/embed links ("#d=…") decode back to the exact design:
 the app's built-in deflate encoder must produce standard raw DEFLATE.
 
-    python3 tests/share_link_test.py path/to/designElectronics
+    python3 tests/share_link_test.py path/to/jasonElectronics
 """
 import base64, subprocess, sys, zlib
 

@@ -687,7 +687,7 @@ void App::drawAIPanel(Rect r) {
     if (!agentsSupported()) {
         ui.wrappedText(Rect(x, y, w, 0),
                        "The AI assistant drives an AI tool installed on your computer, such as Claude Code. Use the desktop app for it, "
-                       "or connect your AI to designElectronics through MCP (see the AI section of the docs).",
+                       "or connect your AI to jasonElectronics through MCP (see the AI section of the docs).",
                        th.textDim, 13.5f * s);
         return;
     }
@@ -1003,5 +1003,5 @@ void App::drawAIPanel(Rect r) {
         SDL_SetClipboardText(standaloneMcpConfig().c_str());
         ui.toast("MCP config copied — paste it into Claude Desktop, Cursor, Conductor or any MCP client.");
     }
-    ui.tooltip(Rect(x + w - mw, fy, mw, footH), "Use designElectronics from Claude Desktop, Cursor or any MCP client");
+    ui.tooltip(Rect(x + w - mw, fy, mw, footH), "Use jasonElectronics from Claude Desktop, Cursor or any MCP client");
 }

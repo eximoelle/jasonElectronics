@@ -14,11 +14,7 @@
 constexpr const char* kFileFormat = "designElectronics";
 constexpr int kFileVersion = 3;  // 2 adds "annos"; 3 adds part "group" (hierarchy levels)
 constexpr const char* kFileExt = ".dez";
-constexpr const char* kAppVersion = "0.3.0";
-// Sponsor and donations (Help ▸ About, Help ▸ Donate…)
-constexpr const char* kSponsorName = "Treant Labs";
-constexpr const char* kSponsorUrl = "https://treantlabs.com";
-constexpr const char* kDonateUrl = "https://razorpay.me/@treant";
+constexpr const char* kAppVersion = "0.1.0";
 
 struct PartInst {
     int id = 0;

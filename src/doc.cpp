@@ -412,7 +412,7 @@ Json Document::toJson(bool full, bool withImages) const {
     Json j = Json::object();
     j.set("format", kFileFormat);
     j.set("version", kFileVersion);
-    j.set("app", std::string("designElectronics ") + kAppVersion);
+    j.set("app", std::string("jasonElectronics ") + kAppVersion);
     if (!uid.empty()) j.set("uid", uid);
     j.set("title", title);
     if (!author.empty()) j.set("author", author);

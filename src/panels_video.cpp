@@ -113,7 +113,7 @@ void App::openVideoSheet() {
         heading("NAME");
         ui.textField("vid-title", Rect(body.x, y, body.w, 34 * s), videoTitle, "Used for the file name", true);
         y += 44 * s;
-        ui.checkbox("vid-wm", Rect(body.x, y, body.w, 30 * s), "Add a small designElectronics logo and link in the corner", videoWatermark);
+        ui.checkbox("vid-wm", Rect(body.x, y, body.w, 30 * s), "Add a small jasonElectronics logo and link in the corner", videoWatermark);
         if (ui.button("vid-go", Rect(body.r() - 160 * s, body.b() - 38 * s, 160 * s, 38 * s), "Export…", BTN_PRIMARY)) {
             std::string base;
             for (char c : (videoTitle.empty() ? doc.title : videoTitle)) base += std::isalnum((unsigned char)c) ? c : '_';
@@ -204,7 +204,7 @@ bool App::renderVideoFrame() {
     drawCanvas(v, cam[v], vp, true);
     if (J.watermark) {
         float m = 28 * u, lg = 40 * u, px = 22 * u;
-        const char* link = "rorretbolt.github.io/designElectronics";
+        const char* link = "github.com/eximoelle/jasonElectronics";
         float x = W - m - g.textWidth(link, px);
         uint32_t ink = v == PCB ? rgba(255, 255, 255, 150) : rgba(30, 40, 60, 130);
         drawLogo(g, Rect(x - lg - 10 * u, H - m - lg, lg, lg), 0.75f);

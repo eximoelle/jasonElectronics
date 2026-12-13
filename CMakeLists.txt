@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(designElectronics VERSION 0.3.0 LANGUAGES C CXX)
+project(jasonElectronics VERSION 0.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -176,8 +176,8 @@ if(ANDROID)
   add_library(main SHARED ${DE_SOURCES})
   set(DE_TARGET main)
 else()
-  add_executable(designElectronics MACOSX_BUNDLE WIN32 ${DE_SOURCES})
-  set(DE_TARGET designElectronics)
+  add_executable(jasonElectronics MACOSX_BUNDLE WIN32 ${DE_SOURCES})
+  set(DE_TARGET jasonElectronics)
 endif()
 
 target_include_directories(${DE_TARGET} PRIVATE src
@@ -234,12 +234,12 @@ if(APPLE)
   set_target_properties(${DE_TARGET} PROPERTIES
     MACOSX_BUNDLE_ICON_FILE AppIcon
     MACOSX_BUNDLE_INFO_PLIST ${CMAKE_SOURCE_DIR}/platform/apple/Info.plist.in
-    MACOSX_BUNDLE_GUI_IDENTIFIER org.designelectronics.app
-    MACOSX_BUNDLE_BUNDLE_NAME designElectronics
+    MACOSX_BUNDLE_GUI_IDENTIFIER com.eximoelle.jasonelectronics
+    MACOSX_BUNDLE_BUNDLE_NAME jasonElectronics
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION}
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION})
 elseif(EMSCRIPTEN)
-  # Web build: designElectronics.js/.wasm/.data, started by docs/app and docs/embed pages.
+  # Web build: jasonElectronics.js/.wasm/.data, started by docs/app and docs/embed pages.
   # INVOKE_RUN=0: the page writes the design into the virtual FS first, then calls callMain(args).
   target_link_options(${DE_TARGET} PRIVATE
     -sALLOW_MEMORY_GROWTH=1 -sFORCE_FILESYSTEM=1 -sINVOKE_RUN=0 -sEXIT_RUNTIME=0

@@ -2,13 +2,13 @@
 // runs on desktop, iOS and Android.
 //
 // Command line:
-//   designElectronics [file.dez]                open a project
-//   designElectronics --selftest                run headless model/tool tests
-//   designElectronics --export-examples DIR     write the built-in examples as .dez files
-//   designElectronics --export-logo DIR         write logo.svg and app icon PNGs
-//   designElectronics --mcp                     run as an MCP server on stdin/stdout (for AI assistants);
+//   jasonElectronics [file.dez]                open a project
+//   jasonElectronics --selftest                run headless model/tool tests
+//   jasonElectronics --export-examples DIR     write the built-in examples as .dez files
+//   jasonElectronics --export-logo DIR         write logo.svg and app icon PNGs
+//   jasonElectronics --mcp                     run as an MCP server on stdin/stdout (for AI assistants);
 //                                               attaches to the open app unless --standalone is given
-//   designElectronics --screenshot OUT.png [--example N] [--view bb|sch|pcb] [--sim]
+//   jasonElectronics --screenshot OUT.png [--example N] [--view bb|sch|pcb] [--sim]
 //                     [--autoroute] [--tidy] [--size WxH] [--drawer parts|inspector|layers] [--select N]
 //                     [--select-anno N] [--fritzing PART.fzpz]   (the selected part takes its look; no selection: added)
 //                     [--events "frame:d|x:y, frame:u|x:y, frame:m|x:y, frame:k|keycode:mods, frame:w|0|notches"]
@@ -243,7 +243,7 @@ void partDataTests(int& failures) {
         for (auto& is : runDrc(t.d, c))
             if (is.message.rfind("Too close", 0) == 0 || is.message.find("surface-mount") != std::string::npos) { clr++; printf("    drc: %s\n", is.message.c_str()); }
         check(clr == 0, "no DRC errors around fine-pitch SMD pads", failures);
-        const char* tmp = SDL_GetPrefPath("designElectronics", "selftest");
+        const char* tmp = SDL_GetPrefPath("jasonElectronics", "selftest");
         std::string zip = std::string(tmp ? tmp : "") + "gerber_smd.zip", msg;
         check(exportGerberZip(t.d, c, zip, &msg), "Gerber export with SMD pads", failures);
         Document d2;
@@ -718,7 +718,7 @@ int simTests(int& failures) {
 // ---- version history (local) ----
 void historyTests(int& failures) {
     printf("Version history\n");
-    char* base = SDL_GetPrefPath("designElectronics", "designElectronics-selftest");
+    char* base = SDL_GetPrefPath("jasonElectronics", "jasonElectronics-selftest");
     std::string root = std::string(base ? base : "./") + "history-test";
     SDL_free(base);
     SDL_RemovePath((root + "/x").c_str());
@@ -744,7 +744,7 @@ void historyTests(int& failures) {
     check(list.size() == 2 && list[0].n == 2, "versions are listed newest first", failures);
     Document old;
     std::string err;
-    bool ok = old.deserialize(history::read(d.uid, list[1]), &err);
+    bool ok = list.size() >= 2 && old.deserialize(history::read(d.uid, list[1]), &err);
     std::string oldR;
     for (auto& p : old.parts) if (p.type == "resistor") oldR = p.prop("resistance");
     check(ok && oldR == before && old.parts.size() + 1 == d.parts.size(), "an old version reads back exactly", failures);
@@ -762,7 +762,7 @@ void historyTests(int& failures) {
 // ---- video writers: valid MP4 (H.264 SPS not byte-swapped) and GIF ----
 void videoTests(int& failures) {
     printf("Video export\n");
-    char* base = SDL_GetPrefPath("designElectronics", "designElectronics-selftest");
+    char* base = SDL_GetPrefPath("jasonElectronics", "jasonElectronics-selftest");
     std::string dir = base ? base : "./";
     SDL_free(base);
     const int W = 270, H = 480;  // not multiples of 16, like 1080×1920
@@ -898,7 +898,7 @@ void layerTests(int& failures) {
     check(c1.numNets() == c2.numNets() && !r.brightness.empty() && r.brightness.begin()->second > 0.3f, "a hidden part still connects and simulates", failures);
 }
 
-// ---- GitHub sync against a mock API (tests/github_mock_test.py sets DE_GITHUB_API) ----
+// ---- GitHub sync against a mock API (tests/github_mock_test.py sets JE_GITHUB_API) ----
 int githubSelftest() {
     int failures = 0;
     GitHubSettings s;
@@ -1684,8 +1684,8 @@ void schematicLabelTests(int& failures) {
 int selftest() {
     int failures = 0;
     SDL_Environment* env = SDL_GetEnvironment();
-    if (env) SDL_SetEnvironmentVariable(env, "DE_NO_LIVE", "1", true);  // no MCP bridge for a throwaway test window (see live.h)
-    printf("designElectronics %s self-test\n", kAppVersion);
+    if (env) SDL_SetEnvironmentVariable(env, "JE_NO_LIVE", "1", true);  // no MCP bridge for a throwaway test window (see live.h)
+    printf("jasonElectronics %s self-test\n", kAppVersion);
     printf("Part library: %zu entries\n", partLibrary().size());
     for (auto& e : partLibrary()) {
         PartDefPtr d = getPartDef(e.type, e.props);
@@ -1779,7 +1779,7 @@ int selftest() {
         check(exportBomCsv(d).find("Quantity") == 0, "BOM export", failures);
         check(exportNetlistXml(d, c).find("<net ") != std::string::npos, "netlist export", failures);
         check(exportSpice(d, c).find(".end") != std::string::npos, "SPICE export", failures);
-        const char* tmp = SDL_GetPrefPath("designElectronics", "selftest");
+        const char* tmp = SDL_GetPrefPath("jasonElectronics", "selftest");
         std::string zip = std::string(tmp ? tmp : "") + "gerber_test.zip";
         std::string msg;
         check(exportGerberZip(d, c, zip, &msg), "Gerber zip export", failures);

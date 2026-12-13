@@ -1,6 +1,6 @@
 // designElectronics — the live-design rendezvous.
 //
-// An AI client starts `designElectronics --mcp` as its own process, so the MCP
+// An AI client starts `jasonElectronics --mcp` as its own process, so the MCP
 // server cannot share memory with the window the user has open. The app therefore
 // publishes where its MCP bridge listens — one small record per running app under
 // <pref>/agent/instances/<pid>.json — and `--mcp` reads those records to attach
@@ -27,7 +27,7 @@ namespace live {
 
 int pid();  // this process
 
-// Where the records live: $DE_LIVE_DIR when set (tests keep their own), else
+// Where the records live: $JE_LIVE_DIR when set (tests keep their own), else
 // <pref>/agent/instances.
 std::string dir();
 

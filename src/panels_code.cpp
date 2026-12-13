@@ -50,7 +50,7 @@ std::string App::defaultSketch(const PartInst& p) {
              "void setup() {\n"
              "  pinMode(LED_PIN, OUTPUT);\n"
              "  Serial.begin(%s);\n"
-             "  Serial.println(\"Hello from designElectronics!\");\n"
+             "  Serial.println(\"Hello from jasonElectronics!\");\n"
              "}\n"
              "\n"
              "void loop() {\n"

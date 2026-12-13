@@ -1,4 +1,4 @@
-"""Run with python tests/hc245_test.py /path/to/designElectronics."""
+"""Run with python tests/hc245_test.py /path/to/jasonElectronics."""
 import json
 import os
 from pathlib import Path
@@ -10,8 +10,8 @@ exe = Path(sys.argv[1]).resolve()
 
 def session():
     process = subprocess.Popen([exe, '--mcp', '--standalone'], stdin=-1, stdout=-1,
-                               text=True, env=dict(os.environ, DE_HISTORY_DIR=str(here/'history'),
-                                                    DE_PARTS_DIR=str(here/'parts')))
+                               text=True, env=dict(os.environ, JE_HISTORY_DIR=str(here/'history'),
+                                                    JE_PARTS_DIR=str(here/'parts')))
     processes.append(process)
 
     def call(name, **args):

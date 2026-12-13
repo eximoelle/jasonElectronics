@@ -183,15 +183,13 @@ std::vector<MenuItem> App::helpMenu() {
             ui.dialog("The .dez file format",
                       {"A .dez file is plain UTF-8 JSON. It contains the parts (with their position in each view), wires and traces, notes, design rules — and a \"library\" section that embeds the full definition of every part used.",
                        "",
-                       "That makes a project completely self-contained: send it by email, chat, AirDrop or USB stick and it opens in any designElectronics app, offline, with no server and no extra downloads.",
+                       "That makes a project completely self-contained: send it by email, chat, AirDrop or USB stick and it opens in any jasonElectronics app, offline, with no server and no extra downloads.",
                        "",
                        "Custom parts can be shared on their own as .dezpart files (File ▸ Import Part). See docs/FILE_FORMAT.md for the full specification."},
                       {});
         }),
-        item("About designElectronics", [this]() { showAbout(); }),
+        item("About jasonElectronics", [this]() { showAbout(); }),
         MenuItem::sep(),
-        item("Donate…", []() { SDL_OpenURL(kDonateUrl); }),
-        item(std::string("Sponsored by ") + kSponsorName, []() { SDL_OpenURL(kSponsorUrl); }),
     };
 }
 

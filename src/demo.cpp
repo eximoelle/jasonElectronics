@@ -1,6 +1,6 @@
 // designElectronics — scripted demo recordings for release videos:
 //
-//   designElectronics --demo SCRIPT.txt OUT.mp4 [--size WxH]
+//   jasonElectronics --demo SCRIPT.txt OUT.mp4 [--size WxH]
 //
 // Plays a scene script one frame at a time (pointer glides, clicks, keys,
 // captions, title cards, camera moves), draws a visible pointer with click

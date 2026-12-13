@@ -21,7 +21,7 @@ std::map<std::string, PartModel> g_models;
 bool g_loaded = false;
 
 std::string prefDir() {
-    char* p = SDL_GetPrefPath("designElectronics", "designElectronics");
+    char* p = SDL_GetPrefPath("jasonElectronics", "jasonElectronics");
     std::string s = p ? p : "";
     if (p) SDL_free(p);
     return s;
@@ -57,7 +57,7 @@ std::string partModelSlug(const std::string& s) {
 
 std::string partModelDir() {
     static const std::string dir = [] {
-        if (const char* env = std::getenv("DE_PARTS_DIR")) return std::string(env);  // tests / portable installs
+        if (const char* env = std::getenv("JE_PARTS_DIR")) return std::string(env);  // tests / portable installs
         std::string p = prefDir();
         if (p.empty()) return std::string();
         while (!p.empty() && (p.back() == '/' || p.back() == '\\')) p.pop_back();

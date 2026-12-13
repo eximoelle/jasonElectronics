@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Tests GitHub sync against a local mock of the GitHub REST API (no network,
-no real account). Starts the mock, runs `designElectronics --github-selftest`
-with DE_GITHUB_API pointing at it, and reports the result.
+no real account). Starts the mock, runs `jasonElectronics --github-selftest`
+with JE_GITHUB_API pointing at it, and reports the result.
 
-    python3 tests/github_mock_test.py path/to/designElectronics
+    python3 tests/github_mock_test.py path/to/jasonElectronics
 """
 import base64, hashlib, json, os, subprocess, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -29,7 +29,7 @@ class Mock(BaseHTTPRequestHandler):
         if self.headers.get("Authorization") != "Bearer " + TOKEN:
             self.send(401, {"message": "Bad credentials"})
             return False
-        if "designElectronics" not in self.headers.get("User-Agent", ""):
+        if "jasonElectronics" not in self.headers.get("User-Agent", ""):
             self.send(403, {"message": "User-Agent required"})
             return False
         return True
@@ -107,7 +107,7 @@ def main():
     exe = sys.argv[1]
     srv = ThreadingHTTPServer(("127.0.0.1", 0), Mock)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    env = dict(os.environ, DE_GITHUB_API="http://127.0.0.1:%d" % srv.server_address[1])
+    env = dict(os.environ, JE_GITHUB_API="http://127.0.0.1:%d" % srv.server_address[1])
     r = subprocess.run([exe, "--github-selftest"], env=env, capture_output=True, text=True, timeout=120)
     print(r.stdout.strip())
     srv.shutdown()

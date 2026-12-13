@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Checks the AI tab's MCP proxy: `designElectronics --mcp --connect PORT --token T`
+"""Checks the AI tab's MCP proxy: `jasonElectronics --mcp --connect PORT --token T`
 must forward tool calls (with the token) to the app and relay the answers.
 A fake app listens on 127.0.0.1 — no AI account needed.
 
-    python3 tests/agent_bridge_test.py path/to/designElectronics
+    python3 tests/agent_bridge_test.py path/to/jasonElectronics
 """
 import json, socket, subprocess, sys, threading
 

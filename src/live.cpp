@@ -1,5 +1,5 @@
 // designElectronics — see live.h: where a running app publishes its MCP bridge,
-// and how `designElectronics --mcp` finds it again.
+// and how `jasonElectronics --mcp` finds it again.
 #include "live.h"
 
 #include <algorithm>
@@ -101,9 +101,9 @@ int pid() {
 }
 
 std::string dir() {
-    const char* env = SDL_getenv("DE_LIVE_DIR");
+    const char* env = SDL_getenv("JE_LIVE_DIR");
     if (env && *env) return std::string(env);
-    char* pref = SDL_GetPrefPath("designElectronics", "designElectronics");
+    char* pref = SDL_GetPrefPath("jasonElectronics", "jasonElectronics");
     std::string base = pref ? pref : "";
     SDL_free(pref);
     if (base.empty()) return {};
@@ -201,7 +201,7 @@ bool hello(const LiveInstance& in) {
     // The port could have been reused by an unrelated local service since.
     Json r = Json::parse(line);
     return r["ok"].boolean() && r["protocol"].i() == kBridgeProtocol &&
-           r["app"].str() == "designElectronics" && r["pid"].i() == in.pid;
+           r["app"].str() == "jasonElectronics" && r["pid"].i() == in.pid;
 }
 
 #else

@@ -1,9 +1,10 @@
 # Third-party notices
 
-designElectronics itself is MIT licensed (see LICENSE). It is built with, and its
-downloads contain, the components below. Each is listed with its licence text.
-Versions of the vendored sources are in third_party/VERSIONS.txt; SDL and SDL_ttf
-are fetched at build time (see .github/workflows/build.yml).
+jasonElectronics is based on designElectronics (MIT, see LICENSE).
+These notices accompany the upstream sources. See third_party/VERSIONS.txt
+for vendored versions and docs/BUILDING.md for local macOS dependencies.
+Locally bundled libraries depend on the Homebrew installation. Review their
+licenses and notices before redistributing any binaries.
 
 Portions of this software are copyright © The FreeType Project (www.freetype.org).
 All rights reserved.

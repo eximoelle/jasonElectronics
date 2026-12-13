@@ -7,7 +7,7 @@
   <key>CFBundleIdentifier</key><string>${MACOSX_BUNDLE_GUI_IDENTIFIER}</string>
   <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
   <key>CFBundleName</key><string>${MACOSX_BUNDLE_BUNDLE_NAME}</string>
-  <key>CFBundleDisplayName</key><string>designElectronics</string>
+  <key>CFBundleDisplayName</key><string>jasonElectronics</string>
   <key>CFBundleIconFile</key><string>${MACOSX_BUNDLE_ICON_FILE}</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>${MACOSX_BUNDLE_SHORT_VERSION_STRING}</string>
@@ -30,7 +30,7 @@
     <dict>
       <key>CFBundleTypeName</key><string>designElectronics Project</string>
       <key>CFBundleTypeRole</key><string>Editor</string>
-      <key>LSHandlerRank</key><string>Owner</string>
+      <key>LSHandlerRank</key><string>Alternate</string>
       <key>LSItemContentTypes</key><array><string>org.designelectronics.project</string></array>
       <key>CFBundleTypeExtensions</key><array><string>dez</string></array>
     </dict>
@@ -41,7 +41,7 @@
       <key>CFBundleTypeExtensions</key><array><string>dezpart</string></array>
     </dict>
   </array>
-  <key>UTExportedTypeDeclarations</key>
+  <key>UTImportedTypeDeclarations</key>
   <array>
     <dict>
       <key>UTTypeIdentifier</key><string>org.designelectronics.project</string>

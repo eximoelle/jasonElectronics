@@ -1,6 +1,6 @@
 // designElectronics — Model Context Protocol (MCP) server.
 //
-// `designElectronics --mcp` speaks MCP (JSON-RPC 2.0, one message per line) on
+// `jasonElectronics --mcp` speaks MCP (JSON-RPC 2.0, one message per line) on
 // stdin/stdout so AI assistants can build circuits: browse the parts library,
 // add and wire parts, plug them into breadboards, simulate, autoroute, run DRC
 // and export Gerbers. The design lives in memory and is read from / written to
@@ -417,7 +417,7 @@ Json Server::tools() const {
     add("load_example", "Load a built-in example (LED with battery, Arduino LED, 555 blinker, ESP32 blink, Raspberry Pi LED, …).",
         schema({{"name", prop("string", "Example title or index; omit to list examples")}}));
     add("save_design",
-        "Save the design as a .dez file (open it in the designElectronics app on any device). Every save is also kept as a version "
+        "Save the design as a .dez file (open it in the jasonElectronics app on any device). Every save is also kept as a version "
         "in the app's Version History.",
         schema({{"path", prop("string", "Output path ending in .dez; defaults to the last opened/saved path")},
                 {"message", prop("string", "Optional note for this version, e.g. \"Added status LED\"")}}));
@@ -891,7 +891,7 @@ Json Server::callImpl(const std::string& name, const Json& a) {
             // Say which design this is: assistants otherwise report the server's
             // own empty design as "the document the user has open".
             j.set("standalone", true);
-            j.set("note", "Not attached to a designElectronics window: this is this MCP server's own design. "
+            j.set("note", "Not attached to a jasonElectronics window: this is this MCP server's own design. "
                           "If the user expects the design they see in the app, open the app before the MCP client starts this server.");
         }
         if (!doc_.notesText.empty()) j.set("notes", doc_.notesText);
@@ -1071,7 +1071,7 @@ Json Server::callImpl(const std::string& name, const Json& a) {
     if (name == "look") {
         int v = viewFromName(a["view"].str(), BB);
         if (!render)
-            fail("look needs the designElectronics app: it works when you're connected through the app's AI tab. Here, use "
+            fail("look needs the jasonElectronics app: it works when you're connected through the app's AI tab. Here, use "
                  "export {format: \"svg\", view} to get the drawing, or get_design for positions.");
         std::string png, err;
         if (!render(v, png, err)) fail(err.empty() ? "couldn't draw the view" : err);
@@ -1332,14 +1332,14 @@ Json Server::handle(const Json& msg, bool& reply) {
         caps.set("tools", Json::object());
         r.set("capabilities", caps);
         Json info = Json::object();
-        info.set("name", "designElectronics");
+        info.set("name", "jasonelectronics");
         info.set("version", kAppVersion);
         r.set("serverInfo", info);
         bool live = connected && connected();
         r.set("instructions",
-              std::string(live ? "You are connected to the designElectronics app the user has open: every change appears live on "
+              std::string(live ? "You are connected to the jasonElectronics app the user has open: every change appears live on "
                                  "their screen, and every tool reads and writes that design. Start with get_design to see it. "
-                               : forward ? "Not attached to a designElectronics window yet: until one answers, tools work on this "
+                               : forward ? "Not attached to a jasonElectronics window yet: until one answers, tools work on this "
                                            "server's own design. get_design says which design you are looking at; it attaches to the "
                                            "app automatically if the user opens it before the first change. "
                                         : "") +
@@ -1347,7 +1347,7 @@ Json Server::handle(const Json& msg, bool& reply) {
               "with add_part, wire pins with connect (many at once with its wires list) or plug parts into a breadboard with "
               "place_on_breadboard. Record what the circuit must do as living specs (add_spec), check behaviour over time with measure, "
               "and iterate until check_specs passes; then for a PCB add a pcb_board, autoroute, run_drc and export gerber. Save with save_design to a .dez file "
-              "the user can open in the designElectronics app.");
+              "the user can open in the jasonElectronics app.");
         res.set("result", r);
         return res;
     }
@@ -1375,7 +1375,7 @@ Json Server::handle(const Json& msg, bool& reply) {
                 image = img;
                 answered = f != Forward::kNoApp;
                 if (f == Forward::kFailed) {
-                    out = "Error: couldn't reach the designElectronics app (is it still open?)";
+                    out = "Error: couldn't reach the jasonElectronics app (is it still open?)";
                     isErr = true;
                 }
             }
@@ -1463,7 +1463,7 @@ int runMcpServer(int connectPort, const std::string& token, McpAttach attach) {
         appSock = s;
         appToken = in.token;
         attached = everAttached = true;
-        fprintf(stderr, "designElectronics: attached to the open app (pid %d)\n", in.pid);
+        fprintf(stderr, "jasonElectronics: attached to the open app (pid %d)\n", in.pid);
         return true;
     };
     auto findApp = [&]() {
@@ -1501,7 +1501,7 @@ int runMcpServer(int connectPort, const std::string& token, McpAttach attach) {
         };
     } else if (attach != McpAttach::kStandalone) {
         if (attach == McpAttach::kRequire && !findApp()) {
-            fprintf(stderr, "designElectronics: no running app to attach to\n");
+            fprintf(stderr, "jasonElectronics: no running app to attach to\n");
             return 1;
         }
         server.forward = [&](const std::string& name, const Json& args, std::string& text, bool& isError, std::string& image) {
@@ -1521,7 +1521,7 @@ int runMcpServer(int connectPort, const std::string& token, McpAttach attach) {
         };
         if (attach == McpAttach::kAuto) {
             findApp();  // attach now when the app is there
-            if (!attached) fprintf(stderr, "designElectronics: no running app found, using this server's own design\n");
+            if (!attached) fprintf(stderr, "jasonElectronics: no running app found, using this server's own design\n");
         }
     }
     server.connected = [&]() { return attached; };

@@ -217,7 +217,7 @@ void App::openUploadSheet(int partId) {
         float y = body.y;
         if (arduinoCli.empty()) {
             float h = ui.wrappedText(Rect(body.x, y, body.w, 0),
-                                     "To upload, designElectronics uses arduino-cli, the tool behind the Arduino IDE. Install either one:\n\n"
+                                     "To upload, jasonElectronics uses arduino-cli, the tool behind the Arduino IDE. Install either one:\n\n"
                                      "• Arduino IDE 2 (it includes arduino-cli), or\n"
                                      "• arduino-cli on its own: macOS  brew install arduino-cli · Windows  winget install ArduinoSA.CLI · Linux  see the install page\n\n"
                                      "Then open this window again. You can also export the sketch and open it in the Arduino IDE.",
@@ -340,7 +340,7 @@ void App::startUpload(bool compileOnly) {
     PartInst* p = doc.part(uploadPart);
     if (!p) return;
     // write the sketch into its own folder (arduino-cli needs folder/folder.ino)
-    char* pref = SDL_GetPrefPath("designElectronics", "designElectronics");
+    char* pref = SDL_GetPrefPath("jasonElectronics", "jasonElectronics");
     std::string base = std::string(pref ? pref : "") + "sketches/";
     SDL_free(pref);
     std::string name;

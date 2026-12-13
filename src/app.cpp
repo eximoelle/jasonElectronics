@@ -21,8 +21,8 @@ static void newProjectContents(Document& d) {
 }
 
 bool App::init(int argc, char** argv) {
-    SDL_SetAppMetadata("designElectronics", kAppVersion, "org.designelectronics.app");
-    SDL_SetAppMetadataProperty(SDL_PROP_APP_METADATA_URL_STRING, "https://github.com/rORrEtboLt/designElectronics");
+    SDL_SetAppMetadata("jasonElectronics", kAppVersion, "com.eximoelle.jasonelectronics");
+    SDL_SetAppMetadataProperty(SDL_PROP_APP_METADATA_URL_STRING, "https://github.com/eximoelle/jasonElectronics");
     SDL_SetAppMetadataProperty(SDL_PROP_APP_METADATA_TYPE_STRING, "application");
     SDL_SetHint(SDL_HINT_MOUSE_TOUCH_EVENTS, "0");
     SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS, "1");
@@ -34,7 +34,7 @@ bool App::init(int argc, char** argv) {
 #ifdef __EMSCRIPTEN__
     wflags |= SDL_WINDOW_FILL_DOCUMENT;  // the canvas follows the page / iframe size
 #endif
-    win = SDL_CreateWindow("designElectronics", 1360, 860, wflags);
+    win = SDL_CreateWindow("jasonElectronics", 1360, 860, wflags);
     if (!win) { SDL_Log("CreateWindow failed: %s", SDL_GetError()); return false; }
 #ifndef __EMSCRIPTEN__
     SDL_SetWindowMinimumSize(win, 360, 480);
@@ -114,7 +114,7 @@ void App::shutdown() {
 }
 
 std::string App::autosavePath() const {
-    char* pref = SDL_GetPrefPath("designElectronics", "designElectronics");
+    char* pref = SDL_GetPrefPath("jasonElectronics", "jasonElectronics");
     std::string p = pref ? pref : "";
     SDL_free(pref);
     return p + "autosave.dez";
@@ -386,7 +386,7 @@ void App::save() {
 static std::string documentsDir() {
     const char* d = SDL_GetUserFolder(SDL_FOLDER_DOCUMENTS);
     if (d && *d) return d;
-    char* pref = SDL_GetPrefPath("designElectronics", "designElectronics");
+    char* pref = SDL_GetPrefPath("jasonElectronics", "jasonElectronics");
     std::string p = pref ? pref : "";
     SDL_free(pref);
     return p;
@@ -445,7 +445,7 @@ void App::showSaveDialog(const std::string& name, const SDL_DialogFileFilter* fi
 }
 
 void App::saveAs() {
-    static const SDL_DialogFileFilter f[] = {{"designElectronics project", "dez"}};
+    static const SDL_DialogFileFilter f[] = {{"jasonElectronics project", "dez"}};
     std::string name = sanitize(doc.title) + kFileExt;
     showSave(this, name, f, 1, [this](const std::string& p) { saveFile(p); });
 }
@@ -456,7 +456,7 @@ void App::openDialog() {
         webPickFile(".dez,.dezpart,.json");
         return;
 #endif
-        static const SDL_DialogFileFilter f[] = {{"designElectronics files", "dez;dezpart;json"}, {"All files", "*"}};
+        static const SDL_DialogFileFilter f[] = {{"jasonElectronics files", "dez;dezpart;json"}, {"All files", "*"}};
         auto* ctx = new DialogCtx{this, [this](const std::string& p) { loadFile(p); }, nullptr};
         std::string dir = documentsDir();
         SDL_ShowOpenFileDialog(dialogCallback, ctx, win, f, 2, dir.c_str(), false);
@@ -468,7 +468,7 @@ void App::importPartDialog() {
     webPickFile(".dezpart,.json");
     return;
 #endif
-    static const SDL_DialogFileFilter f[] = {{"designElectronics part", "dezpart;json"}};
+    static const SDL_DialogFileFilter f[] = {{"jasonElectronics part", "dezpart;json"}};
     auto* ctx = new DialogCtx{this, [this](const std::string& p) { loadFile(p); }, nullptr};
     SDL_ShowOpenFileDialog(dialogCallback, ctx, win, f, 1, documentsDir().c_str(), false);
 }
@@ -544,7 +544,7 @@ void App::exportFile(const std::string& kind) {
         m.meta.datasheet = def.datasheet;
         m.meta.source = "json";
         std::string data = partModelToJson(m).dump(1);
-        static const SDL_DialogFileFilter f[] = {{"designElectronics part", "dezpart"}};
+        static const SDL_DialogFileFilter f[] = {{"jasonElectronics part", "dezpart"}};
         showSave(this, sanitize(p->def->title) + ".dezpart", f, 1, [this, data](const std::string& path0) {
             std::string path = path0;
             if (path.rfind("content://", 0) != 0 && !endsWith(path, ".dezpart")) path += ".dezpart";
@@ -598,7 +598,7 @@ void App::exportPartModelDialog(const std::string& type) {
         m.meta.source = "json";
     }
     std::string data = partModelToJson(m).dump(1);
-    static const SDL_DialogFileFilter f[] = {{"designElectronics part", "dezpart"}};
+    static const SDL_DialogFileFilter f[] = {{"jasonElectronics part", "dezpart"}};
     showSaveDialog(sanitize(m.def.title) + ".dezpart", f, 1, [this, data](const std::string& path0) {
         std::string path = path0;
         if (path.rfind("content://", 0) != 0 && !endsWith(path, ".dezpart")) path += ".dezpart";
@@ -640,19 +640,17 @@ void App::loadExample(size_t i) {
 }
 
 void App::showAbout() {
-    ui.dialog("designElectronics " + std::string(kAppVersion),
-              {"An open-source electronics design app for desktop and mobile.",
+    ui.dialog("jasonElectronics " + std::string(kAppVersion),
+              {"An open-source electronics design app for macOS on Apple Silicon.",
                "",
                "Design on a breadboard, draw the schematic and lay out a PCB — every connection you make in one view appears in the others.",
                "",
-               "Projects are single .dez files (plain JSON) that embed every part they use, so they open offline in any copy of designElectronics. No account, no server.",
+               "Projects are single .dez files (plain JSON) that embed every part they use, so they open offline in any copy of jasonElectronics. No account, no server.",
                "",
                "Built with SDL3, stb_image, NanoSVG and libwebp. Fonts: Lato and Source Code Pro (SIL Open Font License). Licences lists every component and its licence.",
                "",
-               std::string("Sponsored by ") + kSponsorName + ". designElectronics is free; donations help keep it going."},
+               "Based on designElectronics by Nesara Hippla (MIT License)."},
               {{"Licences", [this]() { openSourceLicenses(ui); }, false},
-               {"treantlabs.com", []() { SDL_OpenURL(kSponsorUrl); }, false},
-               {"Donate", []() { SDL_OpenURL(kDonateUrl); }, false},
                {"Close", nullptr, true}});  // Enter just closes; links open only when clicked
 }
 
