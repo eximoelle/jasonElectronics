@@ -53,7 +53,7 @@ def roundtrip(new, original, root):
             assert (board['format'], board['version']) == ('designElectronics', 3)
             assert (part['format'], part['version']) == ('designElectronics-part', 2)
             if binary == new:
-                assert board['app'] == 'jasonElectronics 0.1.0'
+                assert board['app'] == 'jasonElectronics 0.1.1'
             nets = [sorted(n['pins']) for n in call('get_design')['nets']]
             assert ['R1.pin0', 'U1.A'] in nets, nets
             state = (part['meta']['id'], part['part'], board['parts'], sorted(nets))

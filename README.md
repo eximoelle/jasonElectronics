@@ -1,4 +1,4 @@
-# jasonElectronics 0.1.0
+# jasonElectronics 0.1.1
 
 <img src="assets/icon/logo.svg" width="104" alt="jasonElectronics">
 
@@ -17,7 +17,7 @@ sh tests/macos.sh
 open build-macos/dist/jasonElectronics.app
 ```
 
-Version 0.1.0 is a source release. The macOS package is built and signed locally.
+Version 0.1.1 is a source release. The locally built app runs without Homebrew.
 Other platform sources are inherited and untested in this version.
 
 ## Working alongside designElectronics

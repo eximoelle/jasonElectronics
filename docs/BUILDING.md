@@ -1,10 +1,10 @@
-# Building jasonElectronics 0.1.0
+# Building jasonElectronics 0.1.1
 
 Use an Apple Silicon Mac with Xcode Command Line Tools, Git, Python 3 and
 Homebrew under `/opt/homebrew`. From a native arm64 terminal run
 
 ```sh
-brew install cmake ninja sdl3 freetype harfbuzz pkgconf
+brew install cmake ninja sdl3 freetype harfbuzz pkgconf brotli
 git clone https://github.com/eximoelle/jasonElectronics.git
 cd jasonElectronics
 sh build-macos.sh
